@@ -47,3 +47,4 @@ Common options, from simplest:
 
 Any static host works: GitHub Pages, Netlify, Vercel or Cloudflare Pages.
 You upload these files, then point `tradelockafrica.com` at the new host in your domain settings.
+try

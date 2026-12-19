@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<!--
+  TradeLock Africa — landing page
+  ================================
+  This one file holds all the CONTENT of the site (the words and structure).
+  - The LOOK lives in  css/styles.css
+  - The BEHAVIOUR (menu, FAQ, forms) lives in  js/main.js
+
+  The page is one long scroll. Each <section> has an id (like id="pricing"),
+  and the menu links jump to it with href="#pricing".
+
+  Search this file for "PLACEHOLDER" to find every spot that still needs
+  your real content.
+-->
+<html lang="en">
+<head>
+  <!-- Basic settings every page needs -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TradeLock Africa — Safe Payments for Online Buyers &amp; Sellers</title>
+  <meta name="claude:search" content="A one-page website for TradeLock Africa, a safe-payment service for people who buy and sell online in Ghana. The buyer's money is held until the item arrives as agreed. Visitors read how it works, who it is for, pricing and FAQs, and can send a message. Navy and green landing page with a dashboard illustration.">
+  <!-- The description is what Google shows under your link -->
+  <meta name="description" content="TradeLock holds the buyer's money until the item arrives as agreed. Safe payments for people who buy and sell on WhatsApp, Instagram and online marketplaces in Ghana.">
+
+  <!-- Font: Inter, loaded from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+
+  <!-- Our own styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body id="top">
+
+  <!--
+    ICON SPRITE
+    Small drawings we reuse many times. Each <symbol> has an id.
+    To show one anywhere:  <svg class="icon"><use href="#i-lock"/></svg>
+  -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-tick" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 11 4 14l5 5 3-1 6-6-3-3"/><path d="m11 8 3-3 6 6-3 3"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+    <symbol id="i-thumb" viewBox="0 0 24 24"><path d="M7 11v9H4v-9zM7 11l4-7a2 2 0 0 1 3 2l-1 4h5a2 2 0 0 1 2 2l-2 6a2 2 0 0 1-2 2H7"/></symbol>
+    <symbol id="i-cash" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></symbol>
+    <symbol id="i-ship" viewBox="0 0 24 24"><path d="M3 15h18l-2 5H5zM6 15V9h12v6M12 4v5"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7 12 3l9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10"/></symbol>
+    <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V11l5 3V11l5 3V7h8v14z"/></symbol>
+    <symbol id="i-crane" viewBox="0 0 24 24"><path d="M6 21V4h12M6 8l12-4M14 4v6M3 21h8"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="m3 13 7-1 4-8 2 1-2 7 6 1 1 2-7 1-3 6-2-1 1-5-6-1z"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9h16l-1-5H5zM5 9v11h14V9M9 20v-6h6v6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M9 7H5v6h4l-2 4M19 7h-4v6h4l-2 4"/></symbol>
+  </svg>
+
+
+  <!-- ============ 1. HEADER / NAVIGATION ============ -->
+  <header class="site-header">
+    <div class="wrap header-row">
+<a class="logo" href="#top" aria-label="TradeLock Africa - Trust Every Transaction">
+  <!-- Normal logo -->
+  <img class="logo-img" src="images/logo.png" alt="" width="250" height="256">
+  <!-- Light version, shown only when the visitor's device is in dark mode -->
+  <img class="logo-img logo-img-dark" src="images/logo-dark.png" alt="" width="250" height="256">
+  <span class="logo-text">
+    <span class="logo-name">Trade<b>Lock</b> Africa</span>
+    <span class="logo-tag">Trust Every Transaction</span>
+  </span>
+</a>
+
+
+
+      <!-- Main menu. On phones it is hidden until the ☰ button is pressed (see js/main.js) -->
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#solutions">Who it's for</a>
+        <a href="#pricing">Pricing</a>
+        <!-- PLACEHOLDER: the Fee Calculator page isn't built yet. Point this at it once it exists. -->
+        <a href="#pricing">Fee Calculator</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <!-- These two only show inside the phone menu -->
+        <a class="btn btn-green nav-mobile-only" href="#" data-todo="login">Login</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- PLACEHOLDER: link this to your app's login page when it exists -->
+        <a class="btn btn-green" href="#" data-todo="login">Login</a>
+        <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+          <svg class="icon"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- ============ 2. HERO (the first screen) ============ -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <!-- The visually-hidden span gives Google a descriptive headline,
+               while people see the short "Trade with Confidence." -->
+                    <!-- The visually-hidden span gives Google a descriptive headline,
+               while people see the short one. -->
+          <h1>
+            <span class="sr-only">Safe payments for buying and selling online in Ghana. </span>
+            Pay safely.<br> Get what you paid for.
+          </h1>
+          <p class="lead">TradeLock holds the buyer's money until the item arrives as agreed. Buyers don't lose their money, and sellers know the payment is real.</p>
+          <p>Made for people who buy and sell on WhatsApp, Instagram and online marketplaces in Ghana.</p>
+          <div class="btn-row">
+            <a class="btn btn-green btn-lg" href="#how">See how it works <svg class="icon"><use href="#i-arrow"/></svg></a>
+            <button class="btn btn-outline btn-lg" type="button" data-open="sales">Talk to us</button>
+          </div>
+          <ul class="badges">
+            <li><svg class="icon"><use href="#i-lock"/></svg>Bank-grade encryption</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>KYC / KYB verified</li>
+            <li><svg class="icon"><use href="#i-globe"/></svg>Cross-border ready</li>
+          </ul>
+        </div>
+
+        <!-- Dashboard illustration, drawn with plain HTML + CSS.
+             The figures copy the dashboard picture on the current site; it's an illustration, not live data.
+             You could replace this whole <div> with a screenshot: <img src="images/dashboard.png" alt="..."> -->
+        <div class="dash" role="img" aria-label="TradeLock dashboard showing a payment held safely, a seller's trust score and verified sellers">
+          <div class="dash-side">
+            <strong><svg class="icon"><use href="#i-shield"/></svg> TradeLock</strong>
+            <span class="on">Dashboard</span><span>Transactions</span><span>Trust Score</span><span>Directory</span><span>Contracts</span>
+          </div>
+          <div class="dash-main">
+            <p class="dash-title">Welcome back to TradeLock</p>
+            <div class="dash-cards">
+              <div class="dash-card">
+                <small>Transaction Status</small>
+                <b class="big">GH₵ 2,400</b>
+                <span class="tag"><svg class="icon"><use href="#i-lock"/></svg> Secure Transaction</span>
+                <small>Money held · Waiting for delivery</small>
+              </div>
+              <div class="dash-card center">
+                <small>Trust Score</small>
+                <div class="ring" style="--p:94"><b>94</b><small>/100</small></div>
+                <small>Verified Seller</small>
+              </div>
+              <div class="dash-card wide">
+                <small>Verified Sellers</small>
+                <!-- Sample names for the illustration only -->
+                <ul class="partners">
+                  <li>Ama's Thrift Corner <em>Verified</em></li>
+                  <li>Kofi Phones &amp; Gadgets <em>Verified</em></li>
+                  <li>Esi Beauty Plug <em>Verified</em></li>
+                  <li>Osu Sneaker Hub <em>Verified</em></li>
+                </ul>
+                </ul>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ 3. FEATURES ============ -->
+    <section id="features" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="pill"><span class="dot"></span>Features</p>
+          <h2>Everything you need to buy and sell safely</h2>
+          <p>From the first chat to the final payment, TradeLock protects both sides of the deal.</p>
+        </header>
+        <div class="grid grid-4">
+          <article class="card">
+            <span class="icon-box"><svg class="icon"><use href="#i-shield"/></svg></span>
+            <h3>Money held safely</h3>
+            <p>The buyer pays TradeLock, not the seller. The money waits until the item arrives as agreed.</p>
+          </article>
+          <article class="card">
+            <span class="icon-box"><svg class="icon"><use href="#i-building"/></svg></span>
+            <h3>Verified sellers</h3>
+            <p>Check who you're dealing with before you send any money.</p>
+          </article>
+          <article class="card">
+            <span class="icon-box"><svg class="icon"><use href="#i-doc"/></svg></span>
+            <h3>Clear deal terms</h3>
+            <p>Agree on the item, price and delivery in writing, so nobody can change the story later.</p>
+          </article>
+          <article class="card">
+            <span class="icon-box"><svg class="icon"><use href="#i-star"/></svg></span>
+            <h3>Trust Score</h3>
+            <p>Every good deal builds a seller's reputation, so new buyers know who to trust.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+        <!-- ============ 4. HOW IT WORKS (6 steps) ============ -->
+    <!-- Six steps in a row, joined by dotted arrows. The arrows are drawn by CSS (.hiw-steps li::after).
+         Each icon is drawn right here as an SVG:
+           class="ln"   = navy outline,  class="acc" = green fill,  class="soft" = light green fill -->
+    <section id="how" class="section band hiw">
+      <div class="wrap">
+        <header class="hiw-head">
+          <h2>Six simple steps <span>from first chat to <b>safe payment.</b></span></h2>
+          <p class="hiw-rule" aria-hidden="true"><i></i><i></i></p>
+        </header>
+
+        <ol class="hiw-steps">
+          <li>
+            <span class="hiw-num">1</span>
+            <span class="hiw-circle">
+              <!-- handshake -->
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <path class="ln" d="M32 7v5M23 10l2.5 4M41 10l-2.5 4"/>
+                <path class="soft ln" d="M4 30l9-9 6 6-9 9zM60 30l-9-9-6 6 9 9z"/>
+                <path class="ln" d="M19 27l8-4h6l-6 6c-2 2 0 5 3 3l5-3 9 9"/>
+                <path class="ln" d="M45 27l-6-3M16 33l14 13c2 2 5 1 6-1M22 37l6 6M26 33l7 7M40 42l-4 3"/>
+              </svg>
+            </span>
+            <h3>Buyer and seller agree on the deal</h3>
+            <p>Agree on the item, price and delivery, right in your chat.</p>
+          </li>
+          <li>
+            <span class="hiw-num">2</span>
+            <span class="hiw-circle">
+              <!-- phone with $ and a lock -->
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <rect class="ln" x="17" y="6" width="26" height="48" rx="5"/>
+                <path class="ln" d="M27 11h6M17 46h26"/>
+                <circle class="soft ln" cx="30" cy="26" r="8"/>
+                <path class="ln" d="M32.5 22.5c-1-1-5-1.4-5 1s5 1.4 5 4-4 2-5 1M30 20.5v11"/>
+                <circle class="acc" cx="46" cy="48" r="10"/>
+                <rect class="wh" x="42" y="47" width="8" height="6" rx="1"/>
+                <path class="wh-ln" d="M43.5 47v-2a2.5 2.5 0 0 1 5 0v2"/>
+              </svg>
+            </span>
+            <h3>Buyer pays TradeLock, not the seller</h3>
+            <p>The money is held safely until delivery.</p>
+          </li>
+          <li>
+            <span class="hiw-num">3</span>
+            <span class="hiw-circle">
+              <!-- delivery truck -->
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <path class="ln" d="M2 26h8M5 32h7M3 38h6"/>
+                <rect class="soft ln" x="14" y="18" width="26" height="24" rx="2"/>
+                <path class="ln" d="M40 26h10l8 9v7H40z"/>
+                <path class="ln" d="M44 30h5l4 5h-9z"/>
+                <circle class="bg ln" cx="22" cy="44" r="5"/>
+                <circle class="bg ln" cx="50" cy="44" r="5"/>
+              </svg>
+            </span>
+            <h3>Seller sends the item</h3>
+            <p>By delivery or pickup, as agreed.</p>
+          </li>
+          <li>
+            <span class="hiw-num">4</span>
+            <span class="hiw-circle">
+              <!-- box with a tick -->
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <path class="soft ln" d="M8 20 28 10l20 10v22L28 52 8 42z"/>
+                <path class="ln" d="M8 20l20 10 20-10M28 30v22M18 15l20 10"/>
+                <circle class="acc" cx="47" cy="45" r="11"/>
+                <path class="wh-ln" d="M42 45l3.5 3.5L52 41"/>
+              </svg>
+            </span>
+            <h3>Buyer checks the item</h3>
+            <p>The buyer confirms it's what they ordered.</p>
+          </li>
+          <li>
+            <span class="hiw-num">5</span>
+            <span class="hiw-circle">
+              <!-- shield with a tick and a lock -->
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <path class="soft ln" d="M30 6l18 7v14c0 14-8 23-18 29C20 50 12 41 12 27V13z"/>
+                <path class="ln" d="M22 29l6 6 10-11"/>
+                <circle class="acc" cx="46" cy="48" r="10"/>
+                <rect class="wh" x="42" y="47" width="8" height="6" rx="1"/>
+                <path class="wh-ln" d="M43.5 47v-2a2.5 2.5 0 0 1 5 0v2"/>
+              </svg>
+            </span>
+            <h3>TradeLock verifies and secures</h3>
+            <p>We verify the transaction and ensure everything is in order.</p>
+          </li>
+          <li>
+            <span class="hiw-num">6</span>
+            <span class="hiw-circle">
+              <!-- hand holding a coin -->
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <circle class="acc" cx="38" cy="19" r="12"/>
+                <path class="wh-ln" d="M41 15c-1-1-6-1.5-6 1.2s6 1.6 6 4.4-5 2.3-6 1.2M38 12.5v13"/>
+                <path class="ln" d="M4 44l7-7M11 37h11l7 4h9c3 0 3 5 0 5H27"/>
+                <path class="ln" d="M38 46l12-7c3-2 7 1 4 4L42 52H20l-7 5"/>
+              </svg>
+            </span>
+            <h3>TradeLock releases payment to seller</h3>
+            <p>Payment is released securely to the seller.</p>
+          </li>
+        </ol>
+
+        <p class="hiw-banner">
+          <span class="hiw-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <span><strong>TradeLock</strong> ensures trust, security, and peace of mind at every step.</span>
+        </p>
+      </div>
+    </section>
+
+
+    <!-- ============ 5. SOLUTIONS (by industry) ============ -->
+    <section id="solutions" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="pill"><span class="dot"></span>Who it's for</p>
+          <h2>Built for everyday buyers and sellers</h2>
+        </header>
+        <div class="grid grid-solutions">
+          <article class="card small"><svg class="icon"><use href="#i-store"/></svg><h3>WhatsApp sellers</h3><p>Show buyers their money is safe before they pay.</p></article>
+          <article class="card small"><svg class="icon"><use href="#i-star"/></svg><h3>Instagram shops</h3><p>Take orders from new customers who don't know you yet.</p></article>
+          <article class="card small"><svg class="icon"><use href="#i-card"/></svg><h3>Marketplace buyers</h3><p>Pay for what you find online without handing cash to a stranger.</p></article>
+          <article class="card small"><svg class="icon"><use href="#i-lock"/></svg><h3>Phone and gadget buyers</h3><p>Release the money only once the phone is in your hand and working.</p></article>
+          <article class="card small"><svg class="icon"><use href="#i-box"/></svg><h3>Fashion and thrift sellers</h3><p>Agree on size, colour and condition before anything is sent.</p></article>
+          <article class="card small"><svg class="icon"><use href="#i-hand"/></svg><h3>Friends who sell</h3><p>Keep the friendship. Let TradeLock hold the money.</p></article>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ 6. TRUST BY THE NUMBERS ============ -->
+    <section class="section numbers">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="pill pill-dark"><span class="dot"></span>Trust by the numbers</p>
+          <h2>Building trust, one deal at a time</h2>
+        </header>
+        <dl class="stats">
+          <div><dt>Pilot Businesses</dt><dd>50+</dd></div>
+          <div><dt>Transactions Target</dt><dd>1,000+</dd></div>
+          <div><dt>Secure Processing Goal</dt><dd>99.9%</dd></div>
+          <div><dt>Support</dt><dd>24/7</dd></div>
+        </dl>
+      </div>
+    </section>
+
+
+    <!-- ============ 7. ROADMAP ============ -->
+    <section id="roadmap" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="pill"><span class="dot"></span>Roadmap</p>
+          <h2>Where we're headed</h2>
+        </header>
+        <ol class="roadmap">
+          <li class="now">
+            <p class="when"><b>Year 1</b> Phase 1</p>
+            <h3>Launch in Ghana</h3>
+            <p>Onboard our first buyers and sellers and prove the model.</p>
+          </li>
+          <li>
+            <p class="when"><b>Year 2</b> Phase 2</p>
+            <h3>Expand across West Africa</h3>
+            <p>Roll out to Nigeria, Senegal, and Togo.</p>
+          </li>
+          <li>
+            <p class="when"><b>Year 3</b> Phase 3</p>
+            <h3>Financing, Insurance &amp; APIs</h3>
+            <p>Launch trade financing, insurance, and developer APIs.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+
+    <!-- ============ 8. OUR STORY ============ -->
+    <!-- The founder's own experiences: why TradeLock exists. -->
+    <section id="story" class="section band">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="pill"><span class="dot"></span>Our story</p>
+          <h2>Why we built TradeLock</h2>
+          <p>Two things that happened to our founder, and happen to people every day.</p>
+        </header>
+        <div class="grid grid-3">
+          <figure class="card quote">
+            <svg class="icon"><use href="#i-quote"/></svg>
+            <blockquote>“I wanted a new phone, so I found a seller on an online marketplace. He asked to meet in person. In the end, he ran away with my phone and my money.”</blockquote>
+            <figcaption><b>Our founder</b><span>Buying a phone in Ghana</span></figcaption>
+          </figure>
+          <figure class="card quote">
+            <svg class="icon"><use href="#i-quote"/></svg>
+            <blockquote>“A friend was posting nice clothes, so I ordered a few and paid first. They weren't what I wanted, so I sent them back. I'm still waiting for my refund.”</blockquote>
+            <figcaption><b>Our founder</b><span>Buying clothes from a friend</span></figcaption>
+          </figure>
+        </div>
+        <p class="note">TradeLock is built so that neither of these happens to you.</p>
+      </div>
+    </section>
+
+
+    <!-- ============ 9. PRICING ============ -->
+    <section id="pricing" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="pill"><span class="dot"></span>Pricing</p>
+          <h2>Simple plans that scale with your trade</h2>
+          <p>Start free. Upgrade when you're selling more.</p>
+        </header>
+        <div class="grid grid-3 plans">
+          <article class="card plan">
+            <h3>Starter</h3>
+            <p class="muted">For everyday buyers and sellers</p>
+            <p class="price">Free</p>
+            <ul class="ticks">
+              <li>Up to 5 escrow transactions / month</li>
+              <li>Seller  verification</li>
+              <li>Written deal terms</li>
+              <li>Community support</li>
+            </ul>
+          </article>
+          <article class="card plan featured">
+            <p class="ribbon">Most popular</p>
+            <h3>Professional</h3>
+            <p class="muted">For busy online shops</p>
+            <p class="price">Custom</p>
+            <ul class="ticks">
+              <li>Unlimited escrow transactions</li>
+              <li>Advanced Trust Score analytics</li>
+              <li>Priority verification</li>
+              <li>Dedicated success manager</li>
+            </ul>
+            <a class="btn btn-green" href="#contact">Talk to us <svg class="icon"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="card plan">
+            <h3>Enterprise</h3>
+            <p class="muted">For marketplaces and larger sellers</p>
+            <p class="price">Contact Sales</p>
+            <ul class="ticks">
+              <li>Volume-based custom pricing</li>
+              <li>API &amp; webhook access</li>
+              <li>SSO &amp; audit logs</li>
+              <li>Compliance &amp; legal reviews</li>
+            </ul>
+            <button class="btn btn-outline" type="button" data-open="sales">Contact Sales</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ 10. FAQ ============ -->
+    <!-- <details> + <summary> is a built-in HTML accordion: no JavaScript needed to open/close.
+         The "name" attribute makes only one stay open at a time (in modern browsers). -->
+    <section id="faq" class="section band">
+      <div class="wrap narrow">
+        <header class="section-head">
+          <p class="pill"><span class="dot"></span>FAQ</p>
+          <h2>Answers to common questions</h2>
+        </header>
+        <div class="faq">
+          <details name="faq" open>
+            <summary>How does escrow work?<svg class="icon"><use href="#i-chev"/></svg></summary>
+            <p>The buyer pays TradeLock instead of the seller. We hold the money and only release it to the seller once the buyer confirms the item is what was agreed.</p>
+          </details>
+          <details name="faq">
+            <summary>What if the item isn't what I ordered?<svg class="icon"><use href="#i-chev"/></svg></summary>
+            <p>The money stays held while TradeLock support looks at what both the buyer and the seller say. Support then decides whether to refund the buyer or pay the seller.</p>
+          </details>
+          <details name="faq">
+            <summary>What is a Trust Score?<svg class="icon"><use href="#i-chev"/></svg></summary>
+            <p>A rating built from a seller's verified identity and their history of good deals, so buyers can see who to trust before they pay.</p>
+          </details>
+          <details name="faq">
+            <summary>Who can use the platform?<svg class="icon"><use href="#i-chev"/></svg></summary>
+            <p>Anyone in Ghana who buys or sells online: WhatsApp and Instagram sellers, shoppers on online marketplaces, and small shops.</p>
+          </details>
+          <details name="faq">
+            <summary>Is TradeLock Africa available outside Ghana?<svg class="icon"><use href="#i-chev"/></svg></summary>
+            <p>We're launching in Ghana first, then expanding to other countries in Year 2. Join the waitlist to be notified in your country.</p>
+          </details>
+          <details name="faq">
+            <summary>How are funds protected?<svg class="icon"><use href="#i-chev"/></svg></summary>
+            <p>Funds are held with licensed financial partners, isolated from operating accounts, and secured with bank-grade encryption and continuous monitoring.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ 11. ABOUT ============ -->
+    <!-- The menu has always linked to #about, but the old site had no About section. -->
+        <section id="about" class="section">
+      <div class="wrap narrow">
+        <header class="section-head">
+          <p class="pill"><span class="dot"></span>About</p>
+          <h2>About TradeLock Africa</h2>
+        </header>
+
+        <!-- Why we exist. The full founder stories are in the "Our story" section above, so this links to them instead of repeating them. -->
+        <div class="about-text">
+          <p>TradeLock Africa started with two deals that went wrong. Our founder lost a phone and the money to a seller who ran off, then sent back clothes from a friend and never got a refund. <a href="#story">Read the full story</a>.</p>
+          <p>Buying from someone you met on WhatsApp, Instagram or an online marketplace shouldn't mean paying first and hoping. TradeLock holds the money until the buyer has what they paid for, so buyers and sellers can trade with confidence.</p>
+        </div>
+
+        <!-- Survey figures. Source: TradeLock survey of 57 people, December 2026. Update these if you run a bigger survey. -->
+        <h3 class="about-sub">We're not the only ones</h3>
+        <dl class="about-stats">
+          <div><dt>had an online deal go wrong</dt><dd>56%</dd></div>
+          <div><dt>lost money in a deal</dt><dd>42%</dd></div>
+          <div><dt>said they would use TradeLock</dt><dd>88%</dd></div>
+        </dl>
+        <p class="about-source">From a TradeLock survey of 57 people in December 2026. Most were buyers aged 18 to 24 in Accra.</p>
+
+        <!-- Where you are and who's on the team -->
+        <div class="about-more">
+          <div class="card">
+            <h3>Where we are</h3>
+            <p>We're starting in Ghana, with the everyday buyers and sellers who trade on social media and online marketplaces.</p>
+          </div>
+          <!-- PLACEHOLDER: add each team member's name, role and a line about them. -->
+          <div class="card placeholder">
+            <h3>Our team</h3>
+            <p><b>Placeholder.</b> Add each team member's name, role and a line about them here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ 12. CONTACT ============ -->
+    <!-- The old site linked to #contact but opened a pop-up instead. Here the form sits on the page. -->
+    <section id="contact" class="section band">
+      <div class="wrap contact-grid">
+        <div>
+          <p class="pill"><span class="dot"></span>Contact</p>
+          <h2>Talk to us</h2>
+          <p>Questions about buying or selling with TradeLock? Send us a message and we'll reply within 24 hours.</p>
+          <ul class="contact-list">
+            <!-- WhatsApp number from your current site -->
+            <li><a href="https://wa.me/250782574960">WhatsApp: +250 782 574 960</a></li>
+            <li><a href="https://www.linkedin.com/company/135156087/">LinkedIn</a></li>
+            <li><a href="https://www.facebook.com/profile.php?id=61591589082567">Facebook</a></li>
+            <!-- PLACEHOLDER: add your business email address here -->
+          </ul>
+        </div>
+        <!-- novalidate turns off the browser's own pop-up errors so js/main.js can show friendlier ones -->
+        <form class="card form" id="sales-form" novalidate>
+          <div class="row-2">
+            <label>Full name<input name="name" autocomplete="name" required></label>
+            <label>Email<input name="email" type="email" autocomplete="email" required></label>
+          </div>
+          <label>Shop or business name (optional)<input name="company" autocomplete="organization"></label>
+          <label>Subject<input name="subject" required></label>
+          <label>Message<textarea name="message" rows="4" required></textarea></label>
+          <button class="btn btn-navy" type="submit">Send message</button>
+          <p class="form-msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+
+    <!-- ============ 13. CLOSING CALL TO ACTION ============ -->
+    <section class="section">
+      <div class="wrap">
+        <div class="cta">
+          <h2>Ready to trade with confidence?</h2>
+          <p>Join the buyers and sellers making online trade safer in Ghana.</p>
+          <div class="btn-row center">
+            <a class="btn btn-outline-light btn-lg" href="#contact">Talk to us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ============ 14. FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+        <a class="logo" href="#top" aria-label="TradeLock Africa - Trust Every Transaction">
+  <!-- Normal logo -->
+  <img class="logo-img" src="images/logo.png" alt="" width="250" height="256">
+  <!-- Light version, shown only when the visitor's device is in dark mode -->
+  <img class="logo-img logo-img-dark" src="images/logo-dark.png" alt="" width="250" height="256">
+  <span class="logo-text">
+    <span class="logo-name">Trade<b>Lock</b> Africa</span>
+    <span class="logo-tag">Trust Every Transaction</span>
+  </span>
+</a>
+      <div>
+        <p>Safe payments for people who buy and sell online.</p>
+        <p class="social">
+          <a href="https://www.linkedin.com/company/135156087/">LinkedIn</a>
+          <a href="https://www.facebook.com/profile.php?id=61591589082567">Facebook</a>
+          <a href="https://wa.me/250782574960">WhatsApp</a>
+        </p>
+      </div>
+      <nav aria-label="Company"><h4>Company</h4><a href="#about">About</a><a href="#contact">Contact</a></nav>
+      <nav aria-label="Product"><h4>Product</h4><a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#pricing">Fee Calculator</a></nav>
+      <!-- PLACEHOLDER: the Help Center link needs a real page -->
+      <nav aria-label="Resources"><h4>Resources</h4><a href="#faq">FAQ</a><a href="#" data-todo="help">Help Center</a></nav>
+    </div>
+    <div class="wrap footer-bottom">
+      <!-- The year updates itself (see js/main.js) -->
+      <p>© <span id="year">2026</span> TradeLock Africa. All rights reserved.</p>
+      <p>Made for African commerce.</p>
+    </div>
+  </footer>
+
+
+   <!-- Our JavaScript. "defer" means: run it after the page has loaded. -->
+  <script src="js/main.js" defer></script>
+</body>
+</html>

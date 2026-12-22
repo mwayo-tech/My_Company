@@ -476,3 +476,9 @@ img { max-width: 100%; display: block; }
 @media (max-width: 600px) {
   .about-stats, .about-more { grid-template-columns: 1fr; }
 }
+/* ---------- FOUNDER ---------- */
+.founder { display: flex; gap: 16px; align-items: center; }
+.founder img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 3px solid var(--mint); }
+.founder-name { font-size: 18px; }
+.founder-role { color: var(--green); font-weight: 600; margin-bottom: 6px; }
+.founder p { margin: 0; color: var(--muted); }
